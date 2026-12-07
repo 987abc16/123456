@@ -12,18 +12,14 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Licenses and Install Stable SDK
+      # 直接敲命令装 SDK，不要用那个会报错的插件
+      - name: Install Android SDK
         run: |
           yes | sdkmanager --licenses || true
-          # 别管项目写的36，直接装34，最稳！
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Generate Gradle Wrapper (if missing)
         run: |
-          # 如果ChatGPT没给gradlew，我们自己生成一个
           if [ ! -f "gradlew" ]; then
             gradle wrapper
           fi
@@ -31,7 +27,6 @@ jobs:
 
       - name: Build APK with Gradle
         run: |
-          # 尝试编译
           ./gradlew :watchface:assembleDebug || ./gradlew assembleDebug
 
       - name: Upload APK
