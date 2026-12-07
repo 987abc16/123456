@@ -5,7 +5,7 @@
     <Metadata key="PREVIEW_TIME" value="10:08:32" />
 
     <Scene backgroundColor="#ff000000">
-
+ 
         <!-- 雾子背景：亮屏和暗屏都显示 -->
         <PartImage
             x="0"
