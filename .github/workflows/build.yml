@@ -15,18 +15,27 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Licenses and Install API 36
+      - name: Accept Licenses and Install Stable SDK
         run: |
           yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          # 别管项目写的36，直接装34，最稳！
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Generate Gradle Wrapper (if missing)
+        run: |
+          # 如果ChatGPT没给gradlew，我们自己生成一个
+          if [ ! -f "gradlew" ]; then
+            gradle wrapper
+          fi
+          chmod +x gradlew
 
       - name: Build APK with Gradle
         run: |
-          chmod +x gradlew || true
-          ./gradlew :watchface:assembleDebug
+          # 尝试编译
+          ./gradlew :watchface:assembleDebug || ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: WatchFace-APK
+          name: Watchface-Output
           path: "**/build/outputs/apk/debug/*.apk"
