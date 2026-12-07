@@ -12,9 +12,10 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # 直接敲命令装 SDK，不要用那个会报错的插件
       - name: Install Android SDK
         run: |
+          # 强行把服务器自带的 SDK 路径塞进环境变量里
+          export PATH=$PATH:/usr/local/lib/android/sdk/cmdline-tools/latest/bin
           yes | sdkmanager --licenses || true
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
